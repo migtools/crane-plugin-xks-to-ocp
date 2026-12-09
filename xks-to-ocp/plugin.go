@@ -9,7 +9,7 @@ type Plugin struct{}
 
 func (p *Plugin) Metadata() transform.PluginMetadata {
 	return transform.PluginMetadata{
-		Name:            "xKStoOCP",
+		Name:            "xKStoOCPPlugin",
 		Version:         PluginVersion,
 		RequestVersion:  []transform.Version{transform.V1},
 		ResponseVersion: []transform.Version{transform.V1},
