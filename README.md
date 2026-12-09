@@ -42,11 +42,11 @@ the built-in Kubernetes stage:
 
 ```sh
 crane transform list-plugins --plugin-dir /path/to/plugins
-crane transform KubernetesPlugin XKStoOCPPlugin --plugin-dir /path/to/plugins
+crane transform KubernetesPlugin xKStoOCPPlugin --plugin-dir /path/to/plugins
 ```
 
 Run the command with a fresh `transform/` directory. Crane uses the metadata
-name `XKStoOCPPlugin` to select the stage. The `Plugin` suffix is required for
+name `xKStoOCPPlugin` to select the stage. The `Plugin` suffix is required for
 Crane to create a plugin stage. Tested with Crane v0.11.1.
 
 ## Development
