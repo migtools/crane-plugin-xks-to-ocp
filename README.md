@@ -36,8 +36,18 @@ echo '{"apiVersion":"v1","kind":"ConfigMap","metadata":{"name":"example"}}' | ./
 
 The transform response is `{}`, which tells Crane to keep the resource unchanged.
 
-To use it with Crane, place the binary in a plugin directory and pass that
-directory to `crane transform --plugin-dir /path/to/plugins`.
+To use it with Crane, place the binary in a plugin directory. From a directory
+with a Crane `export/` directory, list the plugins and run the xKS stage after
+the built-in Kubernetes stage:
+
+```sh
+crane transform list-plugins --plugin-dir /path/to/plugins
+crane transform KubernetesPlugin XKStoOCPPlugin --plugin-dir /path/to/plugins
+```
+
+Run the command with a fresh `transform/` directory. Crane uses the metadata
+name `XKStoOCPPlugin` to select the stage. The `Plugin` suffix is required for
+Crane to create a plugin stage. Tested with Crane v0.11.1.
 
 ## Development
 
