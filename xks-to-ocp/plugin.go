@@ -1,6 +1,9 @@
 package xkstoocp
 
-import "github.com/konveyor/crane-lib/transform"
+import (
+	"github.com/konveyor/crane-lib/transform"
+	"github.com/migtools/crane-plugin-xks-to-ocp/xks-to-ocp/aks"
+)
 
 const PluginVersion = "v0.0.0"
 
@@ -13,10 +16,10 @@ func (p *Plugin) Metadata() transform.PluginMetadata {
 		Version:         PluginVersion,
 		RequestVersion:  []transform.Version{transform.V1},
 		ResponseVersion: []transform.Version{transform.V1},
+		OptionalFields:  aks.OptionalFields(),
 	}
 }
 
-// Run currently passes every resource through without changes.
-func (p *Plugin) Run(_ transform.PluginRequest) (transform.PluginResponse, error) {
-	return transform.PluginResponse{}, nil
+func (p *Plugin) Run(req transform.PluginRequest) (transform.PluginResponse, error) {
+	return aks.Run(req)
 }

@@ -2,10 +2,14 @@ module github.com/migtools/crane-plugin-xks-to-ocp
 
 go 1.24.0
 
-require github.com/konveyor/crane-lib v0.1.6
+require (
+	github.com/evanphx/json-patch v5.9.11+incompatible
+	github.com/konveyor/crane-lib v0.1.6
+	k8s.io/apimachinery v0.33.4
+	sigs.k8s.io/yaml v1.6.0
+)
 
 require (
-	github.com/evanphx/json-patch v5.9.11+incompatible // indirect
 	github.com/fxamacker/cbor/v2 v2.7.0 // indirect
 	github.com/go-logr/logr v1.4.3 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
@@ -20,11 +24,9 @@ require (
 	golang.org/x/sys v0.35.0 // indirect
 	golang.org/x/text v0.28.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
-	k8s.io/apimachinery v0.33.4 // indirect
 	k8s.io/klog/v2 v2.130.1 // indirect
 	k8s.io/utils v0.0.0-20241210054802-24370beab758 // indirect
 	sigs.k8s.io/json v0.0.0-20241014173422-cfa47c3a1cc8 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v4 v4.6.0 // indirect
-	sigs.k8s.io/yaml v1.6.0 // indirect
 )
